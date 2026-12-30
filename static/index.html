@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Algonope — Family video library</title>
+    <script>
+      try {
+        const theme = localStorage.getItem("algonope-theme");
+        if (theme === "light" || theme === "dark")
+          document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="/static/style.css" />
+    <link rel="stylesheet" href="/static/library.css" />
+    <link rel="stylesheet" href="/static/discover.css" />
+    <link rel="stylesheet" href="/static/admin.css" />
+    <script type="module" src="/static/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="layout-sticky-header" data-layout-header>
+      <div class="layout-gutter shell-bar">
+        <a class="wordmark" href="#main">
+          <span class="wordmark-icon" aria-hidden="true"></span>Algonope
+        </a>
+        <nav class="layout-top-nav" aria-label="Main navigation" hidden></nav>
+        <div class="layout-tools">
+          <span class="session-name" hidden></span>
+          <button class="sign-out" type="button" hidden>Sign out</button>
+          <button
+            class="theme-toggle"
+            type="button"
+            data-layout-palette
+            hidden
+          ></button>
+        </div>
+      </div>
+    </header>
+    <main class="layout-gutter" id="main" tabindex="-1" aria-busy="true">
+      <p class="route-status" role="status">Opening Algonope…</p>
+      <noscript><p>Enable JavaScript to use Algonope.</p></noscript>
+    </main>
+    <div
+      id="shell-announcement"
+      class="visually-hidden"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+  </body>
+</html>

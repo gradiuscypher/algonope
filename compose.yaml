@@ -1,0 +1,33 @@
+x-app: &app
+  build: .
+  init: true
+  restart: unless-stopped
+  volumes:
+    - data:/data
+  logging:
+    driver: journald
+    options:
+      tag: "{{.Name}}"
+
+services:
+  web:
+    <<: *app
+    environment:
+      SECURE_COOKIE: "${SECURE_COOKIE:-0}"
+      WORKER_INTERVAL_SECONDS:
+    ports:
+      - target: 8080
+        published: "${ALGONOPE_PORT:-8080}"
+        host_ip: "${ALGONOPE_BIND:-127.0.0.1}"
+        protocol: tcp
+  worker:
+    <<: *app
+    command: ["python", "worker.py"]
+    environment:
+      WORKER_INTERVAL_SECONDS:
+      MAX_RETRIES:
+      FEED_INTERVAL_SECONDS:
+      MIN_FREE_BYTES:
+
+volumes:
+  data:

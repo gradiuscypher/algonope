@@ -1,0 +1,234 @@
+.discover-empty {
+  margin-block-start: 1rem;
+  display: grid;
+  gap: 0.75rem;
+  min-inline-size: 0;
+  border-block-start: 4px solid var(--accent);
+}
+
+.discover-empty h2 {
+  margin-block-end: 0.25rem;
+  font-size: clamp(1.35rem, 3vw, 1.95rem);
+}
+
+#discover-channel {
+  inline-size: min(100%, 24rem);
+  min-inline-size: 0;
+  text-overflow: ellipsis;
+}
+.discover-empty p {
+  max-inline-size: 58ch;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.discover-empty a {
+  justify-self: start;
+}
+
+.discover-results {
+  padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2.75rem, 6vw, 5.5rem);
+}
+
+.discover-index {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-block-end: 0.9rem;
+  color: var(--accent);
+}
+
+.discover-index::after {
+  content: "";
+  flex: 1;
+  border-block-start: 1px solid var(--rule);
+}
+
+.discover-results-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.discover-count {
+  margin-inline-start: auto;
+}
+
+.discover-results-heading h1 {
+  scroll-margin-block-start: 0.25rem;
+  font-size: clamp(1.7rem, 4vw, 2.65rem);
+}
+
+.discover-count,
+.discover-message {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.discover-message,
+.discover-notice {
+  margin-block-start: 1rem;
+}
+
+.discover-message {
+  max-inline-size: 65ch;
+}
+
+.discover-notice {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+  border-inline-start: 4px solid var(--error);
+  font-size: 0.875rem;
+}
+
+.discover-notice h2 {
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+}
+
+.discover-index-errors {
+  margin: 0;
+  padding-inline-start: 1.25em;
+}
+
+.discover-index-errors li + li {
+  margin-block-start: 0.25rem;
+}
+
+.discover-error {
+  color: var(--error);
+}
+
+.discover-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  margin: 1.5rem 0 0;
+  padding: 0;
+  border-block-start: 1px solid var(--rule);
+  border-inline-start: 1px solid var(--rule);
+  list-style: none;
+}
+
+.discover-card {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  border-block-end: 1px solid var(--rule);
+  border-inline-end: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.discover-thumbnail {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  border-block-end: 1px solid var(--rule);
+  background: var(--close);
+  color: var(--muted);
+  font-size: 1.4rem;
+}
+
+.discover-thumbnail img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.discover-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: clamp(0.85rem, 1.35vw, 1.3rem);
+  font-size: 0.875rem;
+}
+
+.discover-card-title {
+  font-size: 1.125rem;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.discover-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.75rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.discover-card-status {
+  margin-block-start: auto;
+  padding-block-start: 0.75rem;
+  font-weight: 700;
+}
+
+.discover-card-status[data-status="failed"] {
+  color: var(--error);
+}
+
+.discover-card-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.625rem;
+  font-weight: 700;
+}
+
+.discover-card-actions button[aria-disabled="true"] {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.discover-paging {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  margin-block-start: 1.5rem;
+  font-size: 0.875rem;
+}
+
+.discover-paging p {
+  color: var(--muted);
+  text-align: center;
+}
+
+.discover-page-jump {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.discover-page-jump input {
+  inline-size: 5rem;
+}
+
+@media (max-width: 48rem) {
+  #discover-channel {
+    order: 1;
+    inline-size: 100%;
+  }
+}
+
+@media (max-width: 32rem) {
+  .discover-paging {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .discover-paging p,
+  .discover-page-jump {
+    grid-column: 1 / -1;
+  }
+
+  .discover-paging p {
+    grid-row: 1;
+  }
+}

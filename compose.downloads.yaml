@@ -1,0 +1,18 @@
+x-downloads: &downloads
+  type: bind
+  source: ${DOWNLOAD_DIR:?Set DOWNLOAD_DIR to a dedicated host directory}
+  target: /downloads
+  bind:
+    create_host_path: false
+
+services:
+  web:
+    environment:
+      DOWNLOAD_DIR: /downloads
+    volumes:
+      - *downloads
+  worker:
+    environment:
+      DOWNLOAD_DIR: /downloads
+    volumes:
+      - *downloads
