@@ -4,6 +4,8 @@ Algonope is a private YouTube library for families. Adults choose channels and a
 
 **New installation?** Start with [Docker Compose](#install-with-docker-compose) or [local development](#run-locally-without-docker). **Already running?** [Set up your family](#set-up-your-family) · [Watch videos](#watch-and-find-videos) · [Manage downloads](#manage-downloads) · [Connect Jellyfin](#connect-jellyfin) · [Troubleshoot](#troubleshooting)
 
+![Algonope Library in dark mode with channel and title filters and four videos ready to resume](screenshots/library.png)
+
 ## Set up your family
 
 1. Open the private address of your server. On a new installation, choose **Create admin account**. Create this account before sharing the address: the first visitor can claim it.
@@ -14,13 +16,22 @@ Algonope is a private YouTube library for families. Adults choose channels and a
 
 **A channel is the permission boundary.** Anyone assigned to it can request older videos, including kids. A request downloads one shared copy for everyone assigned to that channel. Only download and store videos you have permission to use, and follow the service's terms.
 
+![Admin Channels showing viewer assignments, sync status, and indexed video counts](screenshots/channels.png)
+
 ## Watch and find videos
 
 - **Library** contains videos ready to play. Filter by channel or part of a title. Sort **Continue watching** and **Latest videos** independently by last watched, upload date, or title. Latest videos also filters by watched, unwatched, or in progress.
 - **Player** resumes from your account's saved position. **Speed** ranges from 0.25× to 2× and is remembered for you per channel.
 - **Theater mode** enlarges the player without entering fullscreen. Use **Close player**, Escape, or click outside the player to return.
+
+<img src="screenshots/kid.png" width="320" alt="A kid’s mobile Library showing two videos with saved playback positions">
+
+### Browse older uploads
+
 - **Discover** shows the Videos tab of your assigned channels, not Shorts, Live tabs, playlists, or recommendations. Pick a channel beside **Uploads** to switch immediately. Each page shows up to 24 uploads. Use **Previous**, **Next**, or **Go to page**. Across channels, results alternate by upload order because YouTube often omits dates.
 - Choose **Download** to queue a video. You can browse partial results while indexing continues. Opening Discover queues missing indexes and refreshes ones older than 24 hours. **Retry failed channels** retries indexing, not video downloads.
+
+![Discover showing which uploads are already in the Library and which are available to download](screenshots/discover.png)
 
 ### Cast to a TV
 
